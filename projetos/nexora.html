@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NexoraTech | Soluções Digitais</title>
+
+    <meta name="description"
+          content="A NexoraTech desenvolve soluções digitais, sistemas personalizados e inteligência artificial.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg: #08090b;
+            --surface: #111318;
+            --orange: #ff7200;
+            --orange-light: #ff9d42;
+            --text: #f3f4f6;
+            --muted: #a1a5b0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
+
+        /* Navegação */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 9, 11, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid #24262c;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .brand span {
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 14px;
+            color: #d0d2d9;
+        }
+
+        .nav-links a {
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 23px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .button-primary {
+            background: var(--orange);
+            color: #100a04;
+            box-shadow: 0 0 25px #ff720035;
+        }
+
+        .button-outline {
+            border: 1px solid #777b86;
+            background: #ffffff05;
+        }
+
+        .button-outline:hover {
+            border-color: var(--orange);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid #383a42;
+            color: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 22px;
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 75% 45%,
+                    #ff720018, transparent 38%),
+                linear-gradient(125deg, #08090b, #11151d, #08090b);
+            border-bottom: 1px solid #292b32;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(#ffffff06 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to right, transparent, black);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            min-height: 560px;
+            gap: 20px;
+            padding: 65px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border: 1px solid #ff720044;
+            background: #ff72000b;
+            border-radius: 30px;
+            color: var(--orange-light);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5.2vw, 76px);
+            line-height: 1.04;
+            letter-spacing: -.055em;
+            font-weight: 800;
+            margin: 22px 0;
+        }
+
+        .accent {
+            color: var(--orange);
+        }
+
+        .hero p, .description {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero-art {
+            position: relative;
+            width: 100%;
+            filter: drop-shadow(0 0 24px #ff720033);
+        }
+
+        .orbit {
+            transform-origin: center;
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: .55; }
+            50% { opacity: 1; }
+        }
+
+        /* Seções */
+
+        section:not(.hero) {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-label::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--orange);
+        }
+
+        h2 {
+            font-size: clamp(30px, 3.5vw, 48px);
+            line-height: 1.12;
+            font-weight: 750;
+            letter-spacing: -.045em;
+            margin: 0 0 16px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 35px;
+            margin-bottom: 32px;
+        }
+
+        .section-heading .description {
+            max-width: 440px;
+        }
+
+        /* Cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card, .project-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #171a20, #0d0f13);
+            border: 1px solid #30323a;
+            border-radius: 15px;
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+
+        .service-card:hover, .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff720088;
+            box-shadow: 0 10px 35px #0006;
+        }
+
+        .service-card {
+            padding: 28px;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--orange);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3, .project-card h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .service-card p, .project-card p {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Sobre */
+
+        .about {
+            background:
+                radial-gradient(ellipse at 85% 50%, #ff720010, transparent 50%),
+                #0e1014;
+            border-block: 1px solid #25272d;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .values {
+            display: grid;
+            gap: 12px;
+        }
+
+        .value {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid #30323a;
+            background: #ffffff04;
+            border-radius: 12px;
+        }
+
+        .value svg {
+            width: 28px;
+            height: 28px;
+            color: var(--orange);
+            flex-shrink: 0;
+        }
+
+        /* Projetos ilustrados por SVG */
+
+        .project-preview {
+            height: 190px;
+            overflow: hidden;
+            background: #0a0c10;
+            border-bottom: 1px solid #30323a;
+        }
+
+        .project-preview svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--orange-light);
+            background: #ff720014;
+            border: 1px solid #ff720033;
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        /* Contato */
+
+        .contact-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 40px;
+            border-radius: 18px;
+            border: 1px solid #ff720055;
+            background:
+                radial-gradient(ellipse at right, #ff720020, transparent 55%),
+                #111318;
+        }
+
+        /* Rodapé */
+
+        footer {
+            border-top: 1px solid #292b32;
+            padding: 36px 0;
+            background: #08090b;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Animações de entrada */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 850px) {
+            .nav-links, .nav-contact {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 15px 4% 22px;
+            }
+
+            .hero-content, .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 48px 0 20px;
+            }
+
+            .hero-art {
+                max-width: 500px;
+                margin: auto;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-heading, .contact-panel {
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            section:not(.hero) {
+                padding: 55px 0;
+            }
+
+            .contact-panel {
+                padding: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Biblioteca de ícones SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="0" height="0"
+         style="position:absolute;overflow:hidden"
+         aria-hidden="true">
+
+        <symbol id="logo" viewBox="0 0 64 48">
+            <path d="M2 44 20 4h11l-7 15 18 25H29L17 28l-7 16Z"
+                  fill="currentColor"/>
+            <path d="M39 4h13L34 44H22Z" fill="currentColor"/>
+            <path d="m48 22 14 22H49L42 34Z" fill="currentColor"/>
+        </symbol>
+
+        <symbol id="code" viewBox="0 0 24 24">
+            <path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="layers" viewBox="0 0 24 24">
+            <path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="chip" viewBox="0 0 24 24">
+            <rect x="5" y="5" width="14" height="14" rx="2"
+                  fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="9" y="9" width="6" height="6" rx="1"
+                  fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8 1v4m4-4v4m4-4v4M8 19v4m4-4v4m4-4v4M1 8h4m-4 4h4m-4 4h4m14-8h4m-4 4h4m-4 4h4"
+                  stroke="currentColor" stroke-width="1.7"/>
+        </symbol>
+
+        <symbol id="shield" viewBox="0 0 24 24">
+            <path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6Z
+                     M8 12l3 3 5-6"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="bolt" viewBox="0 0 24 24">
+            <path d="m13 2-9 12h7l-1 8 10-13h-7Z"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
+    <!-- Navegação -->
+    <header>
+        <div class="container navbar">
+            <a href="#inicio" class="brand">
+                <svg width="42" height="34"
+                     style="color:var(--orange)" aria-hidden="true">
+                    <use href="#logo"/>
+                </svg>
+                Nexora<span>Tech</span>
+            </a>
+
+            <nav id="navLinks" class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <a href="#contato"
+               class="button button-primary nav-contact">
+                Fale conosco →
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Abrir menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section id="inicio" class="hero">
+            <div class="container hero-content">
+
+                <div>
+                    <div class="eyebrow">
+                        ● Tecnologia · Inovação · Resultados
+                    </div>
+
+                    <h1>
+                        Tecnologia que impulsiona o seu
+                        <span class="accent">próximo passo.</span>
+                    </h1>
+
+                    <p>
+                        Desenvolvemos soluções digitais modernas
+                        para empresas que buscam crescer, inovar
+                        e se destacar no mercado.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#servicos" class="button button-primary">
+                            Explorar soluções →
+                        </a>
+
+                        <a href="#sobre" class="button button-outline">
+                            Conheça a Nexora
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ilustração principal inteiramente em SVG -->
+                <svg class="hero-art" viewBox="0 0 560 480"
+                     role="img" aria-label="Logo tridimensional da NexoraTech com órbitas laranja">
+
+                    <defs>
+                        <linearGradient id="metal" x1="0" y1="0"
+                                        x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffba63"/>
+                            <stop offset=".25" stop-color="#ff7200"/>
+                            <stop offset=".55" stop-color="#a53300"/>
+                            <stop offset=".8" stop-color="#ff8500"/>
+                            <stop offset="1" stop-color="#ffbf69"/>
+                        </linearGradient>
+
+                        <linearGradient id="side" x1="0" y1="0"
+                                        x2="1" y2="1">
+                            <stop offset="0" stop-color="#ff8b26"/>
+                            <stop offset="1" stop-color="#471500"/>
+                        </linearGradient>
+
+                        <radialGradient id="glow">
+                            <stop offset="0" stop-color="#ff7200"
+                                  stop-opacity=".25"/>
+                            <stop offset="1" stop-color="#ff7200"
+                                  stop-opacity="0"/>
+                        </radialGradient>
+
+                        <filter id="blur">
+                            <feGaussianBlur stdDeviation="5"/>
+                        </filter>
+                    </defs>
+
+                    <ellipse cx="280" cy="240" rx="260" ry="210"
+                             fill="url(#glow)"/>
+
+                    <g class="orbit" fill="none">
+                        <ellipse cx="280" cy="240" rx="250" ry="100"
+                                 transform="rotate(-24 280 240)"
+                                 stroke="#ff7200" stroke-width="2"/>
+                        <ellipse cx="280" cy="240" rx="215" ry="150"
+                                 transform="rotate(34 280 240)"
+                                 stroke="#ff7200" stroke-opacity=".4"/>
+                        <ellipse cx="280" cy="240" rx="180" ry="200"
+                                 transform="rotate(25 280 240)"
+                                 stroke="#ff7200" stroke-opacity=".2"/>
+                    </g>
+
+                    <!-- Sombra luminosa -->
+                    <g fill="#ff7200" opacity=".3" filter="url(#blur)">
+                        <path d="M115 340 208 135h60l-35 76
+                                 91 129h-66l-61-82-37 82Z"/>
+                        <path d="M305 135h65L277 340h-60Z"/>
+                        <path d="m353 225 75 115h-66l-37-57Z"/>
+                    </g>
+
+                    <!-- Extrusão da logo -->
+                    <g fill="url(#side)" stroke="#ff8a21"
+                       stroke-width="1.2" transform="translate(12 12)">
+                        <path d="M115 340 208 135h60l-35 76
+                                 91 129h-66l-61-82-37 82Z"/>
+                        <path d="M305 135h65L277 340h-60Z"/>
+                        <path d="m353 225 75 115h-66l-37-57Z"/>
+                    </g>
+
+                    <!-- Face frontal -->
+                    <g fill="url(#metal)" stroke="#ffad55"
+                       stroke-width="1.5" stroke-linejoin="round">
+                        <path d="M115 340 208 135h60l-35 76
+                                 91 129h-66l-61-82-37 82Z"/>
+                        <path d="M305 135h65L277 340h-60Z"/>
+                        <path d="m353 225 75 115h-66l-37-57Z"/>
+                    </g>
+
+                    <!-- Pontos orbitais -->
+                    <g fill="#ff9d42">
+                        <circle cx="66" cy="255" r="5"/>
+                        <circle cx="445" cy="126" r="4"/>
+                        <circle cx="481" cy="293" r="7"/>
+                        <circle cx="160" cy="405" r="3"/>
+                    </g>
+
+                    <g fill="none" stroke="#ff7200" opacity=".35">
+                        <circle cx="66" cy="255" r="11"/>
+                        <circle cx="481" cy="293" r="14"/>
+                        <circle cx="445" cy="126" r="9"/>
+                    </g>
+                </svg>
+
+            </div>
+        </section>
+
+        <!-- Serviços -->
+        <section id="servicos">
+            <div class="container reveal">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="section-label">Nossas soluções</div>
+                        <h2>Soluções para o mundo <span class="accent">digital.</span></h2>
+                    </div>
+
+                    <p class="description">
+                        Tecnologia aplicada para transformar ideias
+                        em produtos digitais funcionais.
+                    </p>
+                </div>
+
+                <div class="cards">
+                    <article class="service-card">
+                        <svg class="service-icon"><use href="#code"/></svg>
+                        <h3>Desenvolvimento Web</h3>
+                        <p>
+                            Sites, plataformas e aplicações responsivas,
+                            com foco em desempenho e experiência do usuário.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <svg class="service-icon"><use href="#layers"/></svg>
+                        <h3>Software Personalizado</h3>
+                        <p>
+                            Sistemas desenvolvidos sob medida para as
+                            necessidades do seu negócio.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <svg class="service-icon"><use href="#chip"/></svg>
+                        <h3>Inteligência Artificial</h3>
+                        <p>
+                            Integrações inteligentes, automação de tarefas
+                            e soluções para otimizar processos.
+                        </p>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre" class="about">
+            <div class="container about-grid reveal">
+
+                <div>
+                    <div class="section-label">Sobre a Nexora</div>
+
+                    <h2>
+                        Inovação, performance e
+                        <span class="accent">compromisso.</span>
+                    </h2>
+
+                    <p class="description">
+                        A NexoraTech é uma empresa de tecnologia
+                        focada em transformar ideias em soluções
+                        digitais. Unimos desenvolvimento, design
+                        e estratégia para construir produtos
+                        modernos e eficientes.
+                    </p>
+                </div>
+
+                <div class="values">
+                    <div class="value">
+                        <svg><use href="#layers"/></svg>
+                        <strong>Qualidade em cada detalhe</strong>
+                    </div>
+
+                    <div class="value">
+                        <svg><use href="#shield"/></svg>
+                        <strong>Desenvolvimento responsável</strong>
+                    </div>
+
+                    <div class="value">
+                        <svg><use href="#bolt"/></svg>
+                        <strong>Inovação constante</strong>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos">
+            <div class="container reveal">
+
+                <div class="section-label">Portfólio</div>
+
+                <h2>Projetos em <span class="accent">destaque.</span></h2>
+
+                <p class="description" style="margin-bottom:28px">
+                    Exemplos conceituais de soluções que podemos desenvolver.
+                </p>
+
+                <div class="cards">
+
+                    <!-- Dashboard -->
+                    <article class="project-card">
+                        <div class="project-preview">
+                            <svg viewBox="0 0 360 190" role="img"
+                                 aria-label="Dashboard corporativo ilustrado">
+                                <defs>
+                                    <linearGradient id="chartFill"
+                                                    x1="0" y1="0" x2="0" y2="1">
+                                        <stop stop-color="#ff7200" stop-opacity=".5"/>
+                                        <stop offset="1" stop-color="#ff7200" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <rect width="360" height="190" fill="#101319"/>
+                                <rect x="22" y="16" width="316" height="158"
+                                      rx="8" fill="#191d26" stroke="#383d49"/>
+                                <rect x="22" y="16" width="55" height="158"
+                                      rx="8" fill="#11141b"/>
+
+                                <circle cx="39" cy="34" r="5" fill="#ff7200"/>
+                                <g fill="#454b58">
+                                    <rect x="33" y="52" width="32" height="4" rx="2"/>
+                                    <rect x="33" y="65" width="26" height="4" rx="2"/>
+                                    <rect x="33" y="78" width="30" height="4" rx="2"/>
+                                    <rect x="33" y="91" width="23" height="4" rx="2"/>
+                                </g>
+
+                                <g fill="#242a35">
+                                    <rect x="88" y="29" width="72" height="29" rx="4"/>
+                                    <rect x="168" y="29" width="72" height="29" rx="4"/>
+                                    <rect x="248" y="29" width="76" height="29" rx="4"/>
+                                    <rect x="88" y="69" width="236" height="91" rx="5"/>
+                                </g>
+
+                                <path d="M98 144 122 132 143 138 167 110
+                                         188 119 213 94 235 105 258 83
+                                         280 92 313 76 313 151 98 151Z"
+                                      fill="url(#chartFill)"/>
+                                <path d="M98 144 122 132 143 138 167 110
+                                         188 119 213 94 235 105 258 83
+                                         280 92 313 76"
+                                      fill="none" stroke="#ff8a21"
+                                      stroke-width="2.5"/>
+                            </svg>
+                        </div>
+
+                        <div class="project-info">
+                            <span class="tag">Web</span>
+                            <h3>Dashboard Corporativo</h3>
+                            <p>Gestão e visualização de dados empresariais.</p>
+                        </div>
+                    </article>
+
+                    <!-- Aplicativo mobile -->
+                    <article class="project-card">
+                        <div class="project-preview">
+                            <svg viewBox="0 0 360 190" role="img"
+                                 aria-label="Interface de aplicativo mobile ilustrada">
+                                <defs>
+                                    <radialGradient id="mobileGlow">
+                                        <stop stop-color="#ff7200" stop-opacity=".35"/>
+                                        <stop offset="1" stop-color="#ff7200" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <rect width="360" height="190" fill="#101319"/>
+                                <ellipse cx="185" cy="100" rx="155" ry="90"
+                                         fill="url(#mobileGlow)"/>
+
+                                <g transform="rotate(-12 180 95)">
+                                    <rect x="124" y="5" width="112" height="220"
+                                          rx="18" fill="#080a0e"
+                                          stroke="#555b67" stroke-width="3"/>
+                                    <rect x="132" y="14" width="96" height="203"
+                                          rx="12" fill="#181c24"/>
+                                    <rect x="160" y="19" width="40" height="7"
+                                          rx="4" fill="#080a0e"/>
+
+                                    <rect x="142" y="40" width="48" height="5"
+                                          rx="2" fill="#e4e5e9"/>
+                                    <rect x="142" y="54" width="76" height="49"
+                                          rx="7" fill="#ff7200"/>
+                                    <rect x="150" y="64" width="42" height="4"
+                                          rx="2" fill="#542400"/>
+                                    <rect x="150" y="76" width="55" height="7"
+                                          rx="2" fill="#fff1df"/>
+
+                                    <g fill="#2a303b">
+                                        <rect x="142" y="113" width="76" height="19" rx="4"/>
+                                        <rect x="142" y="138" width="76" height="19" rx="4"/>
+                                        <rect x="142" y="163" width="76" height="19" rx="4"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="project-info">
+                            <span class="tag">Mobile</span>
+                            <h3>Aplicativo Mobile</h3>
+                            <p>Experiência digital para dispositivos móveis.</p>
+                        </div>
+                    </article>
+
+                    <!-- Plataforma em nuvem -->
+                    <article class="project-card">
+                        <div class="project-preview">
+                            <svg viewBox="0 0 360 190" role="img"
+                                 aria-label="Plataforma em nuvem ilustrada">
+                                <rect width="360" height="190" fill="#101319"/>
+
+                                <g stroke="#ff7200" stroke-opacity=".25"
+                                   fill="none">
+                                    <path d="M0 150 180 70 360 150"/>
+                                    <path d="M0 180 180 100 360 180"/>
+                                    <path d="M80 190 180 70 280 190"/>
+                                </g>
+
+                                <path d="M131 68
+                                         C105 68 104 39 126 36
+                                         C132 12 165 10 178 29
+                                         C200 15 223 30 224 45
+                                         C251 43 255 68 230 68Z"
+                                      fill="#172d4d" stroke="#559bff"
+                                      stroke-width="2.5"/>
+
+                                <path d="M180 70v26" stroke="#559bff"
+                                      stroke-width="2" stroke-dasharray="4 4"/>
+
+                                <g fill="#1b202a" stroke="#525866">
+                                    <rect x="104" y="96" width="152" height="25" rx="4"/>
+                                    <rect x="104" y="126" width="152" height="25" rx="4"/>
+                                    <rect x="104" y="156" width="152" height="25" rx="4"/>
+                                </g>
+
+                                <g fill="#ff7200">
+                                    <circle cx="117" cy="108" r="3"/>
+                                    <circle cx="117" cy="138" r="3"/>
+                                    <circle cx="117" cy="168" r="3"/>
+                                </g>
+
+                                <g stroke="#5b6473" stroke-width="3">
+                                    <path d="M133 108h78m-78 30h78m-78 30h78"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="project-info">
+                            <span class="tag">Cloud</span>
+                            <h3>Plataforma em Nuvem</h3>
+                            <p>Infraestrutura para aplicações escaláveis.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato">
+            <div class="container reveal">
+                <div class="contact-panel">
+
+                    <div>
+                        <div class="section-label">Contato</div>
+                        <h2>
+                            Vamos transformar suas ideias em
+                            <span class="accent">realidade?</span>
+                        </h2>
+                        <p class="description">
+                            Entre em contato e descubra como a NexoraTech
+                            pode impulsionar seu projeto.
+                        </p>
+                    </div>
+
+                    <a href="mailto:contato@nexoratech.com.br"
+                       class="button button-primary">
+                        Entrar em contato →
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-content">
+
+            <a href="#inicio" class="brand">
+                <svg width="38" height="30"
+                     style="color:var(--orange)" aria-hidden="true">
+                    <use href="#logo"/>
+                </svg>
+                Nexora<span>Tech</span>
+            </a>
+
+            <p style="color:var(--muted);font-size:13px">
+                Tecnologia que conecta possibilidades.
+            </p>
+
+            <p style="color:var(--muted);font-size:13px">
+                © {{ date('Y') }} NexoraTech.
+            </p>
+
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.textContent = open ? '✕' : '☰';
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = '☰';
+            });
+        });
+
+        // Animações de entrada
+        const elements = document.querySelectorAll('.reveal');
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            elements.forEach(element => observer.observe(element));
+        } else {
+            elements.forEach(element => element.classList.add('visible'));
+        }
+    </script>
+
+</body>
+</html>

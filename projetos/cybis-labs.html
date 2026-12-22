@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybis Labs</title>
+<meta name="description" content="Espelhos inteligentes, pulseiras e automação residencial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font:15px/1.6 Inter,system-ui,-apple-system,sans-serif;color:#171a20;background:#fff}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3e6ae1;outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s}
+header.solido{background:#ffffffee;backdrop-filter:blur(12px)}
+header.inverso:not(.solido){color:#fff}
+.marca{font-weight:700;letter-spacing:.42em;font-size:15px}
+header nav{display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
+header nav a,.menu-btn{padding:4px 14px;border-radius:4px;font-weight:500;font-size:14px}
+header nav a:hover,.menu-btn:hover{background:#8883}
+.menu-btn{border:0;background:none;color:inherit}
+#gaveta{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(320px,85vw);border-radius:0;padding:24px;text-align:left}
+#gaveta a{display:block;padding:12px 8px;font-weight:500}
+#gaveta button{float:right;border:0;background:none;font-size:24px}
+.cena{position:relative;height:100svh;min-height:620px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:96px 24px 40px;text-align:center;overflow:hidden}
+.cena h1,.cena h2{font-size:clamp(34px,5vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.cena .texto p{font-size:17px;margin-top:6px}
+.produto{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center;padding:18px 0;transform:scale(var(--z,1))}
+.produto svg{height:100%;max-height:100%;width:auto;max-width:100%}
+.acoes{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%}
+.btn{border:0;border-radius:4px;min-width:260px;padding:10px 24px;font-weight:500;font-size:14px;transition:background .25s}
+.azul{background:#3e6ae1;color:#fff}.azul:hover{background:#3457b1}
+.claro{background:#f4f4f4e6;color:#393c41}.claro:hover{background:#fff}
+.escuro{background:#171a20;color:#fff}
+/* ambientes: parede e bancada feitas em CSS */
+.banho{background:linear-gradient(180deg,#e9e5df 0 74%,#b9a48d 74% 74.6%,#cdbba6 74.6%)}
+.pulso{background:radial-gradient(ellipse at 50% 55%,#2b3a5c 0,#0b1020 62%,#05070d);color:#fff}
+.sala{background:linear-gradient(180deg,#dfe4e8 0 72%,#8a6f58 72% 72.6%,#a68a70 72.6%)}
+.bloco{padding:110px 24px;scroll-snap-align:start;text-align:center}
+.bloco h2{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.2}
+.bloco>p{max-width:600px;margin:14px auto 0;color:#5c5e62}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ddd;max-width:1100px;margin:56px auto 0;text-align:left}
+.grade div{background:#fff;padding:28px}
+.grade h3{font-size:18px;font-weight:600;margin-bottom:8px}.grade p{color:#5c5e62}
+.cinza{background:#f4f4f4}
+.cinza .grade{grid-template-columns:repeat(3,1fr)}.cinza .grade div{background:#f4f4f4}
+form{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;max-width:640px;margin:44px auto 0;text-align:left}
+.larga{grid-column:1/-1}
+label{font-weight:500;font-size:14px}
+input,textarea{display:block;width:100%;margin-top:6px;background:#f4f4f4;border:2px solid transparent;border-radius:4px;padding:10px 14px}
+input:focus,textarea:focus{border-color:#8e8e8e;outline:0}
+[aria-invalid=true]{border-color:#c62828}
+.erro{color:#b71c1c;font-size:13px;min-height:20px}
+footer{padding:40px 24px;text-align:center;font-size:12px;color:#5c5e62}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:10px}
+dialog{border:0;margin:auto;border-radius:8px;padding:32px;width:min(420px,92vw)}
+dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
+dialog ul{margin:16px 0 24px 18px}
+dialog .btn{width:100%}
+.js .rev{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.js .visto .rev,.js .rev.visto{opacity:1;transform:none}
+.js .produto{opacity:0;transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(.9)}
+.js .visto .produto{opacity:1;transform:none}
+@media(max-width:850px){header{padding:0 16px}header nav{display:none}.grade,.cinza .grade{grid-template-columns:1fr}form{grid-template-columns:1fr}.btn{min-width:0;width:100%;max-width:340px}.acoes{gap:10px;flex-direction:column;align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.js .rev,.js .produto{opacity:1;transform:none;transition:none}}
+#fonte{margin-bottom:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset=".45" stop-color="#aab4c4"/><stop offset=".7" stop-color="#e2e8f0"/><stop offset="1" stop-color="#7c879a"/></linearGradient>
+<linearGradient id="vidro" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#7d93b5"/><stop offset="1" stop-color="#1b2a47"/></linearGradient>
+<linearGradient id="silicone" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#14213d"/><stop offset=".45" stop-color="#2f4470"/><stop offset="1" stop-color="#111b33"/></linearGradient></defs></svg>
+<header><a class="marca" href="#espelho">CYBIS</a><nav aria-label="Principal"><a href="#espelho">Espelho</a><a href="#pulseira">Pulseira</a><a href="#central">Central</a><a href="#tecnologia">Tecnologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav><button class="menu-btn">Menu</button></header>
+<dialog id="gaveta" aria-label="Menu"><button aria-label="Fechar menu">×</button><br><br><a href="#espelho">Espelho</a><a href="#pulseira">Pulseira</a><a href="#central">Central</a><a href="#tecnologia">Tecnologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></dialog>
+<main>
+<section class="cena banho" id="espelho" data-nome="Espelho inteligente">
+<div class="texto rev"><h1>Espelho inteligente</h1><p>Seu dia inteiro no reflexo</p></div>
+<div class="produto"><svg viewBox="0 0 240 320" role="img" aria-label="Espelho inteligente mostrando hora, clima e região">
+<ellipse cx="120" cy="305" rx="80" ry="8" fill="#0f172a" opacity=".18"/>
+<rect x="45" y="8" width="150" height="290" rx="75" fill="url(#metal)"/>
+<rect x="51" y="14" width="138" height="278" rx="69" fill="url(#vidro)" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<path d="M62 180 150 25q18 8 28 28L64 240z" fill="#fff" opacity=".12"/>
+<g fill="#fff" text-anchor="middle" font-family="sans-serif"><text x="120" y="82" font-size="34" font-weight="300" data-v="hora">--:--</text><text x="120" y="100" font-size="10" opacity=".8" data-v="data">carregando</text>
+<text x="120" y="136" font-size="13" data-v="clima">buscando clima…</text></g>
+<g font-family="sans-serif" font-size="9" fill="#fff"><rect x="68" y="196" width="104" height="24" rx="8" opacity=".16"/><text x="78" y="211" data-v="local">Localizando…</text><rect x="68" y="226" width="104" height="24" rx="8" opacity=".16"/><text x="78" y="241" data-v="umidade">Umidade: --</text></g></svg></div>
+<div class="acoes rev"><button class="btn azul" data-interesse="Espelho inteligente">Tenho interesse</button><button class="btn claro" data-ver="espelho">Saiba mais</button></div>
+</section>
+<section class="cena pulso" id="pulseira" data-nome="Pulseira inteligente">
+<div class="texto rev"><h2>Pulseira inteligente</h2><p>Seu ritmo, conectado à casa</p></div>
+<div class="produto"><svg viewBox="0 0 240 320" role="img" aria-label="Pulseira inteligente mostrando hora, temperatura e cidade">
+<ellipse cx="120" cy="305" rx="60" ry="7" fill="#0f172a" opacity=".18"/>
+<path d="M92 100 100 14q20-7 40 0l8 86zM92 220l8 80q20 7 40 0l8-80z" fill="url(#silicone)"/>
+<g fill="#0f172a" opacity=".6"><circle cx="120" cy="250" r="3"/><circle cx="120" cy="266" r="3"/><circle cx="120" cy="282" r="3"/></g>
+<rect x="72" y="85" width="96" height="150" rx="34" fill="url(#metal)"/>
+<rect x="168" y="135" width="7" height="34" rx="3" fill="#94a3b8"/>
+<rect x="78" y="91" width="84" height="138" rx="29" fill="#0b1220"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff"><text x="120" y="122" font-size="11" opacity=".7" data-v="hora">--:--</text><text x="120" y="162" font-size="25" font-weight="600" data-v="temp">--°</text><text x="120" y="176" font-size="9" opacity=".7" data-v="ceu">agora</text><text x="120" y="212" font-size="12" data-v="cidade">…</text></g>
+
+<path d="M88 130q4-30 34-34" fill="none" stroke="#fff" stroke-width="3" opacity=".2" stroke-linecap="round"/></svg></div>
+<div class="acoes rev"><button class="btn azul" data-interesse="Pulseira inteligente">Tenho interesse</button><button class="btn claro" data-ver="pulseira">Saiba mais</button></div>
+</section>
+<section class="cena sala" id="central" data-nome="Central de automação">
+<div class="texto rev"><h2>Central de automação</h2><p>A casa toda em um toque</p></div>
+<div class="produto"><svg viewBox="0 0 240 320" role="img" aria-label="Central de automação de mesa com tela de controle dos cômodos">
+<ellipse cx="120" cy="272" rx="108" ry="10" fill="#0f172a" opacity=".18"/>
+<path d="M70 230h100l18 36q0 6-8 6H60q-8 0-8-6z" fill="url(#metal)"/>
+<rect x="12" y="65" width="216" height="172" rx="22" fill="url(#metal)"/>
+<rect x="19" y="72" width="202" height="158" rx="16" fill="#0f172a"/>
+<g font-family="sans-serif" fill="#fff"><text x="34" y="98" font-size="13" font-weight="600">Casa (demo)</text><text x="206" y="98" font-size="10" text-anchor="end" opacity=".7" data-v="temp">--°</text>
+<rect x="34" y="110" width="82" height="50" rx="10" fill="#2457d6"/><text x="44" y="131" font-size="10">Sala</text><text x="44" y="148" font-size="9" opacity=".85">luz ligada</text>
+<rect x="124" y="110" width="82" height="50" rx="10" fill="#1e293b"/><text x="134" y="131" font-size="10">Quarto</text><text x="134" y="148" font-size="9" opacity=".6">apagado</text>
+<rect x="34" y="168" width="82" height="48" rx="10" fill="#1e293b"/><text x="44" y="188" font-size="10">Cozinha</text><text x="44" y="205" font-size="9" opacity=".6">apagado</text>
+<rect x="124" y="168" width="82" height="48" rx="10" fill="#e8eefb"/><text x="134" y="188" font-size="10" fill="#0f172a">Entrada</text><text x="134" y="205" font-size="9" fill="#0f172a">trancada</text></g>
+<path d="M22 130V92q2-15 18-17h70z" fill="#fff" opacity=".06"/></svg></div>
+<div class="acoes rev"><button class="btn azul" data-interesse="Central de automação">Tenho interesse</button><button class="btn claro" data-ver="central">Saiba mais</button></div>
+</section>
+<section class="bloco" id="tecnologia"><h2 class="rev">Um sistema, quatro pilares</h2>
+<div class="grade rev"><div><h3>Internet das Coisas</h3><p>Aparelhos que trocam informações e agem na hora certa.</p></div><div><h3>Inteligência artificial</h3><p>Sugere rotinas a partir dos seus hábitos. Você decide.</p></div><div><h3>Conectividade</h3><p>Wi-Fi e Bluetooth mantendo tudo sincronizado.</p></div><div><h3>Automação residencial</h3><p>Luzes, clima e acesso em um só lugar.</p></div></div></section>
+<section class="bloco cinza" id="sobre"><h2 class="rev">Tecnologia que some na rotina</h2><p class="rev">A Cybis Labs desenvolve soluções que simplificam o cotidiano dentro de casa.</p>
+<div class="grade rev"><div><h3>Missão</h3><p>Simplificar a rotina de quem mora na casa.</p></div><div><h3>Visão</h3><p>Fazer da casa conectada algo comum.</p></div><div><h3>Valores</h3><p>Clareza, privacidade, qualidade e acessibilidade.</p></div></div></section>
+<section class="bloco" id="contato"><h2 class="rev">Fale com a gente</h2>
+<form class="rev" novalidate><div class=""><label for="nome">Nome</label><input id="nome" required aria-describedby="e-nome" autocomplete="name" minlength="2"><p class="erro" id="e-nome"></p></div><div class=""><label for="email">E-mail</label><input id="email" required aria-describedby="e-email" type="email" autocomplete="email"><p class="erro" id="e-email"></p></div><div class="larga"><label for="assunto">Assunto</label><input id="assunto" required aria-describedby="e-assunto" ><p class="erro" id="e-assunto"></p></div><div class="larga"><label for="mensagem">Mensagem</label><textarea id="mensagem" required aria-describedby="e-mensagem" rows="4" minlength="10"></textarea><p class="erro" id="e-mensagem"></p></div>
+<div class="larga"><button class="btn azul" style="width:100%;max-width:none">Enviar</button><p id="status" role="status" style="margin-top:12px;text-align:center"></p></div></form></section>
+</main>
+<footer><nav aria-label="Rodapé"><a href="#espelho">Espelho</a><a href="#pulseira">Pulseira</a><a href="#central">Central</a><a href="#tecnologia">Tecnologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav><p id="fonte" role="status">Buscando sua região…</p><p>Clima: <a href="https://open-meteo.com/">Open-Meteo</a> · Região: <a href="https://www.bigdatacloud.com/">BigDataCloud</a></p><p>Contato fictício: contato@cybislabs.example · (00) 00000-0000</p><p>© 2026 Cybis Labs. Todos os direitos reservados.</p></footer>
+<dialog id="d-espelho" aria-labelledby="t-espelho"><h3 id="t-espelho">Espelho inteligente</h3><ul><li>Hora, clima e agenda no reflexo</li><li>Iluminação com temperatura ajustável</li><li>Atalhos para os dispositivos da casa</li></ul><button class="btn escuro" data-fechar>Fechar</button></dialog><dialog id="d-pulseira" aria-labelledby="t-pulseira"><h3 id="t-pulseira">Pulseira inteligente</h3><ul><li>Passos, batimentos e sono</li><li>Notificações discretas no pulso</li><li>Aciona rotinas da casa</li></ul><button class="btn escuro" data-fechar>Fechar</button></dialog><dialog id="d-central" aria-labelledby="t-central"><h3 id="t-central">Central de automação</h3><ul><li>Controle por cômodo</li><li>Rotinas por horário ou presença</li><li>Integra o espelho e a pulseira</li></ul><button class="btn escuro" data-fechar>Fechar</button></dialog>
+<script>
+const q=s=>document.querySelector(s), todos=s=>[...document.querySelectorAll(s)];
+const topo=q('header');
+function pintaTopo(){
+  const sob=todos('main>section').find(s=>{const r=s.getBoundingClientRect();return r.top<=28&&r.bottom>28});
+  topo.classList.toggle('inverso',!!sob&&sob.classList.contains('pulso'));
+  topo.classList.toggle('solido',!!sob&&!sob.classList.contains('cena'));
+}
+addEventListener('scroll',pintaTopo,{passive:true});pintaTopo();
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');o.unobserve(e.target)}}),{threshold:.2});
+  todos('.cena,.bloco .rev').forEach(e=>o.observe(e));
+}
+q('.menu-btn').onclick=()=>q('#gaveta').showModal();
+q('#gaveta button').onclick=()=>q('#gaveta').close();
+todos('#gaveta a').forEach(a=>a.onclick=()=>q('#gaveta').close());
+todos('[data-ver]').forEach(b=>b.onclick=()=>q('#d-'+b.dataset.ver).showModal());
+todos('[data-fechar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+todos('[data-interesse]').forEach(b=>b.onclick=()=>{q('#assunto').value='Interesse: '+b.dataset.interesse;q('#contato').scrollIntoView();q('#nome').focus({preventScroll:true})});
+
+const campos=todos('form input,form textarea');
+function valida(c){
+  const v=c.value.trim();let m='';
+  if(!v)m='Preencha este campo.';
+  else if(c.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))m='Digite um e-mail válido.';
+  else if(c.minLength>0&&v.length<c.minLength)m='Use pelo menos '+c.minLength+' caracteres.';
+  q('#e-'+c.id).textContent=m;c.setAttribute('aria-invalid',!!m);return !m;
+}
+campos.forEach(c=>c.oninput=()=>{q('#status').textContent='';if(c.getAttribute('aria-invalid')==='true')valida(c)});
+q('form').onsubmit=e=>{e.preventDefault();const ruins=campos.filter(c=>!valida(c));
+  if(ruins.length){ruins[0].focus();return}
+  q('#status').textContent='Dados conferidos. Nada foi enviado: este site ainda não tem servidor.'};
+
+// ===== dados reais: horário, região e clima =====
+function mostra(chave,texto){todos('[data-v="'+chave+'"]').forEach(e=>e.textContent=texto)}
+const curto=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+let fuso; // fuso do local consultado; até lá, o do aparelho
+function relogio(){
+  const d=new Date();
+  mostra('hora',d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:fuso}));
+  mostra('data',d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:fuso}));
+}
+relogio();setInterval(relogio,1000);
+
+// códigos de tempo (WMO) usados pela Open-Meteo
+function ceu(c){
+  if(c===0)return['☀','céu limpo'];
+  if(c<=2)return['⛅','poucas nuvens'];
+  if(c===3)return['☁','nublado'];
+  if(c<=48)return['≋','neblina'];
+  if(c<=57)return['☂','garoa'];
+  if(c<=67)return['☂','chuva'];
+  if(c<=77)return['❄','neve'];
+  if(c<=82)return['☂','pancadas'];
+  if(c<=86)return['❄','neve'];
+  return['⚡','temporal'];
+}
+async function json(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+function posicao(){return new Promise(ok=>{
+  if(!navigator.geolocation)return ok(null);
+  setTimeout(()=>ok(null),12000);
+  navigator.geolocation.getCurrentPosition(p=>ok(p.coords),()=>ok(null),{timeout:10000,maximumAge:600000});
+})}
+let lugar;
+async function acharLugar(){
+  const c=await posicao();
+  // sem permissão, o serviço estima a região pelo IP
+  const extra=c?'&latitude='+c.latitude+'&longitude='+c.longitude:'';
+  const d=await json('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt'+extra);
+  const lat=c?c.latitude:d.latitude, lon=c?c.longitude:d.longitude;
+  if(typeof lat!=='number'||typeof lon!=='number')throw new Error('sem coordenadas');
+  return{lat,lon,cidade:d.city||d.locality||d.principalSubdivision||'Sua região',uf:(d.principalSubdivisionCode||'').split('-')[1]||'',aprox:!c};
+}
+async function atualizar(){
+  try{
+    lugar=lugar||await acharLugar();
+  }catch(e){
+    mostra('local','Região indisponível');mostra('clima','Clima indisponível');mostra('cidade','sem região');
+    q('#fonte').textContent='Não foi possível descobrir sua região.';return;
+  }
+  const nome=lugar.cidade+(lugar.uf?', '+lugar.uf:'');
+  mostra('local',curto(nome,20));mostra('cidade',curto(lugar.cidade,13));
+  q('#fonte').textContent=(lugar.aprox?'Região aproximada (pelo IP): ':'Sua região: ')+nome;
+  try{
+    const d=await json('https://api.open-meteo.com/v1/forecast?latitude='+lugar.lat.toFixed(2)+'&longitude='+lugar.lon.toFixed(2)+'&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto');
+    const a=d.current,t=Math.round(a.temperature_2m)+'°',[icone,texto]=ceu(a.weather_code);
+    fuso=d.timezone;relogio();
+    mostra('temp',t);mostra('ceu',texto);mostra('clima',icone+' '+t+' '+texto);mostra('umidade','Umidade: '+a.relative_humidity_2m+'%');
+  }catch(e){mostra('clima','Clima indisponível');mostra('ceu','sem clima')}
+}
+atualizar();setInterval(atualizar,15*60*1000);
+</script>
+</body>
+</html>
